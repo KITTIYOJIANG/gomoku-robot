@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "mode": "MODE_CLASSIC",
+  "center_radius": 6,
+  "legacy_roi_radius": 14,
+  "legacy_background_radius": 28,
+  "legacy_white_disk_radius": 12,
+  "dark_pixel_offset": 25.0,
+  "bright_pixel_offset": 25.0,
+  "empty_background_delta": 12.0,
+  "ambiguous_background_delta": 30.0,
+  "minimum_stone_confidence": 0.55,
+  "missing_background_confidence": 0.55,
+  "maximum_background_residual_p90": 35.0,
+  "hough_black_max_gray": 120.0,
+  "hough_white_min_gray": 165.0
+}
