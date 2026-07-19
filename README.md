@@ -12,7 +12,7 @@ Gomoku Robot 是一个面向真实棋盘人机对弈场景的智能五子棋机�
 |---|---|
 | ![AprilTag board localization](docs/assets/apriltag_localization/annotated_tags.jpg) | ![Rectified Gomoku board](docs/assets/apriltag_localization/warped_board.jpg) |
 
-真实相机帧验证结果：4/4 标签有效、全部 `hamming=0`、重投影误差 `0.64 px`、定位置信度 `0.84`；完整测试为 `42 passed`，原有黑白棋静态 benchmark 保持零误检。当前仍明确标记 `CAMERA_INTRINSICS_MISSING` 和 `PHYSICAL_LAYOUT_UNCALIBRATED`，尚未宣称毫米级位姿能力。
+真实相机帧验证结果：4/4 标签有效、全部 `hamming=0`、重投影误差 `0.64 px`、定位置信度 `0.84`；完整测试为 `47 passed`，原有黑白棋静态 benchmark 保持零误检。当前仍明确标记 `CAMERA_INTRINSICS_MISSING` 和 `PHYSICAL_LAYOUT_UNCALIBRATED`，尚未宣称毫米级位姿能力。
 
 时序正式定位已经支持连续稳定帧提交、`arm_busy` 冻结、遮挡后重新稳定，以及 camera / image / video / 帧序列四种输入。12 帧 USB 实测从 Tag 不足自动恢复到 `TAG_FULL`，正式定位提交后才启用棋子识别。
 
@@ -20,7 +20,11 @@ Gomoku Robot 是一个面向真实棋盘人机对弈场景的智能五子棋机�
 |---|---|
 | ![AprilTag temporal localization](docs/assets/apriltag_localization/temporal_annotated.jpg) | ![Stable rectified board](docs/assets/apriltag_localization/temporal_standard_board.jpg) |
 
-实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md) 与 [`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md)。
+标准棋盘上已建立固定 15×15 交叉点和逐点圆形 ROI，支持边距、XY 偏移、XY 缩放、边缘半径和单点补偿；全部 225 个点都使用统一 `(row, col)` 坐标。
+
+![225 grid intersections and circular ROIs](docs/assets/apriltag_localization/grid_roi_225.jpg)
+
+实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)、[`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md) 与 [`docs/standard_grid_roi_stage3.md`](docs/standard_grid_roi_stage3.md)。
 
 ## Overview
 
