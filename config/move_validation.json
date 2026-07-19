@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "maximum_unknown_cells": 0,
+  "minimum_move_confidence": 0.60,
+  "enforce_black_starts_count_relation": true
+}

@@ -19,6 +19,13 @@ from .interfaces import (
     ArmResponseStatus,
     MoveResult,
 )
+from .move_validation import (
+    FormalBoardVerifier,
+    HumanMove,
+    MoveEvent,
+    MoveValidationConfig,
+    MoveValidationResult,
+)
 from .vision import LocalizationState, VisionBoardResult, VisionReadiness
 
 __all__ = [
@@ -35,6 +42,11 @@ __all__ = [
     "Coord",
     "LocalizationState",
     "MoveResult",
+    "FormalBoardVerifier",
+    "HumanMove",
+    "MoveEvent",
+    "MoveValidationConfig",
+    "MoveValidationResult",
     "VisionBoardResult",
     "VisionReadiness",
     "rows_from_flat",
