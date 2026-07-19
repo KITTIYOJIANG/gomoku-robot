@@ -38,6 +38,7 @@ class AprilTagBoardLayout:
     maximum_board_area_ratio: float
     pose_jump_threshold: float
     homography_jump_threshold: float
+    stable_frame_count: int
 
     @classmethod
     def from_file(cls, path: str | Path) -> "AprilTagBoardLayout":
@@ -83,6 +84,10 @@ class AprilTagBoardLayout:
         if minimum_tag_count not in (3, 4):
             raise ValueError("minimum_tag_count must be 3 or 4")
 
+        stable_frame_count = int(data.get("stable_frame_count", 3))
+        if stable_frame_count < 1:
+            raise ValueError("stable_frame_count must be at least 1")
+
         return cls(
             tag_family=str(data["tag_family"]),
             tag_size_mm=_optional_positive_float(data.get("tag_size_mm")),
@@ -101,6 +106,7 @@ class AprilTagBoardLayout:
             maximum_board_area_ratio=float(data.get("maximum_board_area_ratio", 0.95)),
             pose_jump_threshold=float(data.get("pose_jump_threshold", 15.0)),
             homography_jump_threshold=float(data.get("homography_jump_threshold", 25.0)),
+            stable_frame_count=stable_frame_count,
         )
 
     @property
