@@ -30,6 +30,18 @@ class MoveResult:
         if not self.reason.strip():
             raise ValueError("AI result reason must not be empty")
 
+    @property
+    def valid(self) -> bool:
+        return self.ok
+
+    @property
+    def row(self) -> int | None:
+        return None if self.move is None else self.move[0]
+
+    @property
+    def col(self) -> int | None:
+        return None if self.move is None else self.move[1]
+
 
 class ArmCommandType(str, Enum):
     PLACE_STONE = "PLACE_STONE"
