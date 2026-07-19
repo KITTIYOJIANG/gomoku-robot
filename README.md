@@ -30,7 +30,11 @@ Gomoku Robot 是一个面向真实棋盘人机对弈场景的智能五子棋机�
 
 ![MODE_CLASSIC structured four-state recognition](docs/assets/vision/classic_classifier_stage5.jpg)
 
-实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)、[`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md)、[`docs/standard_grid_roi_stage3.md`](docs/standard_grid_roi_stage3.md)、[`docs/empty_board_background_stage4.md`](docs/empty_board_background_stage4.md) 与 [`docs/classic_cell_recognition_stage5.md`](docs/classic_cell_recognition_stage5.md)。
+正式棋盘现在经过逐点多帧融合：普通变化连续 3 个有效帧才提交，棋子消失需要 5 帧；`UNKNOWN`、遮挡、无效棋盘和 `arm_busy` 不会污染正式状态，机械臂结束后必须重新稳定才恢复。
+
+![Per-cell temporal fusion and arm-busy recovery](docs/assets/vision/temporal_fusion_stage6.jpg)
+
+实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)、[`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md)、[`docs/standard_grid_roi_stage3.md`](docs/standard_grid_roi_stage3.md)、[`docs/empty_board_background_stage4.md`](docs/empty_board_background_stage4.md)、[`docs/classic_cell_recognition_stage5.md`](docs/classic_cell_recognition_stage5.md) 与 [`docs/temporal_board_fusion_stage6.md`](docs/temporal_board_fusion_stage6.md)。
 
 ## Overview
 
