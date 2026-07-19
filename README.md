@@ -26,7 +26,11 @@ Gomoku Robot 是一个面向真实棋盘人机对弈场景的智能五子棋机�
 
 空棋盘背景模型已支持多帧中位数、225 格独立稳健特征、保存/自动加载、网格变化检查和棋盘移动后重新采集提示。当前实拍棋盘仍有棋子，因此没有提交伪造的空棋盘模型；模型缺失时系统明确显示 `EMPTY_BACKGROUND_MISSING`，清空棋盘后可用采集工具生成真实基准。
 
-实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)、[`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md)、[`docs/standard_grid_roi_stage3.md`](docs/standard_grid_roi_stage3.md) 与 [`docs/empty_board_background_stage4.md`](docs/empty_board_background_stage4.md)。
+经典棋子识别现已在标准正视棋盘中输出 `EMPTY / BLACK / WHITE / UNKNOWN`、逐点置信度和可解释特征。标准化随机棋局回放识别黑棋 5、白棋 5、未知 0；低光照画面整盘降级为 `UNKNOWN`，不会向后续棋局逻辑输出虚假状态。
+
+![MODE_CLASSIC structured four-state recognition](docs/assets/vision/classic_classifier_stage5.jpg)
+
+实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)、[`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md)、[`docs/standard_grid_roi_stage3.md`](docs/standard_grid_roi_stage3.md)、[`docs/empty_board_background_stage4.md`](docs/empty_board_background_stage4.md) 与 [`docs/classic_cell_recognition_stage5.md`](docs/classic_cell_recognition_stage5.md)。
 
 ## Overview
 
