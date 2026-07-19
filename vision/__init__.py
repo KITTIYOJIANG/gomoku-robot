@@ -19,6 +19,13 @@ from .temporal_board_fusion import (
     TemporalFusionConfig,
     TemporalFusionResult,
 )
+from .occlusion_detector import (
+    BoardOcclusionDetector,
+    OcclusionConfig,
+    OcclusionMetrics,
+    OcclusionResult,
+    OcclusionState,
+)
 
 __all__ = [
     "CircularRoi",
@@ -33,6 +40,11 @@ __all__ = [
     "TemporalCellStatus",
     "TemporalFusionConfig",
     "TemporalFusionResult",
+    "BoardOcclusionDetector",
+    "OcclusionConfig",
+    "OcclusionMetrics",
+    "OcclusionResult",
+    "OcclusionState",
     "StandardGridConfig",
     "StandardGridModel",
     "draw_grid_rois",
