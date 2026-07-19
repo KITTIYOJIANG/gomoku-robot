@@ -54,7 +54,11 @@ Gomoku Robot 是一个面向真实棋盘人机对弈场景的智能五子棋机�
 
 ![Mock lower-controller high-level lifecycle](docs/assets/mock_arm_stage11.jpg)
 
-实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)、[`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md)、[`docs/standard_grid_roi_stage3.md`](docs/standard_grid_roi_stage3.md)、[`docs/empty_board_background_stage4.md`](docs/empty_board_background_stage4.md)、[`docs/classic_cell_recognition_stage5.md`](docs/classic_cell_recognition_stage5.md)、[`docs/temporal_board_fusion_stage6.md`](docs/temporal_board_fusion_stage6.md)、[`docs/board_occlusion_stage7.md`](docs/board_occlusion_stage7.md)、[`docs/legal_move_validation_stage8.md`](docs/legal_move_validation_stage8.md)、[`docs/algorithm_contract_stage9.md`](docs/algorithm_contract_stage9.md)、[`docs/host_state_machine_stage10.md`](docs/host_state_machine_stage10.md) 与 [`docs/mock_arm_interface_stage11.md`](docs/mock_arm_interface_stage11.md)。
+机械臂返回 `DONE` 后不会直接提交 AI 落子：目标点必须连续 3 个稳定视觉帧呈现 `EMPTY → AI_COLOR`，且其他 224 点不变，才更新 `verified_board`。目标仍空、错误颜色、意外变化、遮挡和超时都有明确非提交结果。
+
+![AI placement visual verification after arm DONE](docs/assets/ai_move_verification_stage12.jpg)
+
+实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)、[`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md)、[`docs/standard_grid_roi_stage3.md`](docs/standard_grid_roi_stage3.md)、[`docs/empty_board_background_stage4.md`](docs/empty_board_background_stage4.md)、[`docs/classic_cell_recognition_stage5.md`](docs/classic_cell_recognition_stage5.md)、[`docs/temporal_board_fusion_stage6.md`](docs/temporal_board_fusion_stage6.md)、[`docs/board_occlusion_stage7.md`](docs/board_occlusion_stage7.md)、[`docs/legal_move_validation_stage8.md`](docs/legal_move_validation_stage8.md)、[`docs/algorithm_contract_stage9.md`](docs/algorithm_contract_stage9.md)、[`docs/host_state_machine_stage10.md`](docs/host_state_machine_stage10.md)、[`docs/mock_arm_interface_stage11.md`](docs/mock_arm_interface_stage11.md) 与 [`docs/ai_move_verification_stage12.md`](docs/ai_move_verification_stage12.md)。
 
 ## Overview
 

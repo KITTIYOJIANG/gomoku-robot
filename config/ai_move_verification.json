@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "required_consistent_frames": 3,
+  "failure_consistent_frames": 3,
+  "timeout_seconds": 5.0,
+  "minimum_target_confidence": 0.60,
+  "maximum_unknown_cells": 0
+}
