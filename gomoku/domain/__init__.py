@@ -1,6 +1,13 @@
 """Stable domain contracts for the Gomoku robot upper host."""
 
 from .adapters import snapshot_from_legacy_board, snapshot_to_legacy_board
+from .ai_move_verification import (
+    AiMoveVerificationConfig,
+    AiMoveVerificationResult,
+    AiMoveVerificationStatus,
+    AiMoveVerifier,
+    ExpectedAiMove,
+)
 from .board import (
     BOARD_SIZE,
     BoardDelta,
@@ -31,6 +38,11 @@ from .vision import LocalizationState, VisionBoardResult, VisionReadiness
 
 __all__ = [
     "BOARD_SIZE",
+    "AiMoveVerificationConfig",
+    "AiMoveVerificationResult",
+    "AiMoveVerificationStatus",
+    "AiMoveVerifier",
+    "ExpectedAiMove",
     "ArmCommand",
     "ArmCommandType",
     "ArmResponse",
