@@ -42,7 +42,11 @@ Gomoku Robot 是一个面向真实棋盘人机对弈场景的智能五子棋机�
 
 ![Legal move events and verified-board commit policy](docs/assets/vision/move_validation_stage8.jpg)
 
-实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)、[`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md)、[`docs/standard_grid_roi_stage3.md`](docs/standard_grid_roi_stage3.md)、[`docs/empty_board_background_stage4.md`](docs/empty_board_background_stage4.md)、[`docs/classic_cell_recognition_stage5.md`](docs/classic_cell_recognition_stage5.md)、[`docs/temporal_board_fusion_stage6.md`](docs/temporal_board_fusion_stage6.md)、[`docs/board_occlusion_stage7.md`](docs/board_occlusion_stage7.md) 与 [`docs/legal_move_validation_stage8.md`](docs/legal_move_validation_stage8.md)。
+五子棋算法现在通过独立安全服务接收 15×15 `BoardSnapshot + ai_color + human_color`，返回带合法性、坐标、评分、原因和耗时的 `MoveResult`。决策优先直接获胜和阻止对手获胜，并具备固定种子、时间预算、输入/输出复核与安全降级。
+
+![Validated and timed Gomoku algorithm decisions](docs/assets/algorithm_stage9.jpg)
+
+实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)、[`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md)、[`docs/standard_grid_roi_stage3.md`](docs/standard_grid_roi_stage3.md)、[`docs/empty_board_background_stage4.md`](docs/empty_board_background_stage4.md)、[`docs/classic_cell_recognition_stage5.md`](docs/classic_cell_recognition_stage5.md)、[`docs/temporal_board_fusion_stage6.md`](docs/temporal_board_fusion_stage6.md)、[`docs/board_occlusion_stage7.md`](docs/board_occlusion_stage7.md)、[`docs/legal_move_validation_stage8.md`](docs/legal_move_validation_stage8.md) 与 [`docs/algorithm_contract_stage9.md`](docs/algorithm_contract_stage9.md)。
 
 ## Overview
 

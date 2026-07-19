@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "time_limit_ms": 250.0,
+  "random_seed": 20260719,
+  "search_radius": 2,
+  "maximum_search_candidates": 12
+}
