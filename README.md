@@ -38,7 +38,11 @@ Gomoku Robot 是一个面向真实棋盘人机对弈场景的智能五子棋机�
 
 ![Whole-board occlusion detection and recovery](docs/assets/vision/occlusion_stage7.jpg)
 
-实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)、[`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md)、[`docs/standard_grid_roi_stage3.md`](docs/standard_grid_roi_stage3.md)、[`docs/empty_board_background_stage4.md`](docs/empty_board_background_stage4.md)、[`docs/classic_cell_recognition_stage5.md`](docs/classic_cell_recognition_stage5.md)、[`docs/temporal_board_fusion_stage6.md`](docs/temporal_board_fusion_stage6.md) 与 [`docs/board_occlusion_stage7.md`](docs/board_occlusion_stage7.md)。
+棋盘差异验证只允许一个 `EMPTY → HUMAN_COLOR` 变化进入 `verified_board`。多个新棋、棋子消失、颜色变化、轮次/数量异常、`UNKNOWN`、遮挡和 `arm_busy` 都返回明确事件并保留上一份正式棋盘。
+
+![Legal move events and verified-board commit policy](docs/assets/vision/move_validation_stage8.jpg)
+
+实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)、[`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md)、[`docs/standard_grid_roi_stage3.md`](docs/standard_grid_roi_stage3.md)、[`docs/empty_board_background_stage4.md`](docs/empty_board_background_stage4.md)、[`docs/classic_cell_recognition_stage5.md`](docs/classic_cell_recognition_stage5.md)、[`docs/temporal_board_fusion_stage6.md`](docs/temporal_board_fusion_stage6.md)、[`docs/board_occlusion_stage7.md`](docs/board_occlusion_stage7.md) 与 [`docs/legal_move_validation_stage8.md`](docs/legal_move_validation_stage8.md)。
 
 ## Overview
 
