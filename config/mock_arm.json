@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "simulation_mode": true,
+  "ack_delay_ms": 50.0,
+  "execution_delay_ms": 350.0,
+  "failure_rate": 0.0,
+  "random_seed": 20260719,
+  "simulate_board_update": false
+}

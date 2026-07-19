@@ -17,6 +17,7 @@ from .interfaces import (
     ArmCommandType,
     ArmResponse,
     ArmResponseStatus,
+    ArmTransport,
     MoveResult,
 )
 from .move_validation import (
@@ -34,6 +35,7 @@ __all__ = [
     "ArmCommandType",
     "ArmResponse",
     "ArmResponseStatus",
+    "ArmTransport",
     "BoardDelta",
     "BoardSnapshot",
     "CellChange",

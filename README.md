@@ -50,7 +50,11 @@ Gomoku Robot 是一个面向真实棋盘人机对弈场景的智能五子棋机�
 
 ![Explicit upper-host orchestration state machine](docs/assets/host_state_machine_stage10.jpg)
 
-实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)、[`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md)、[`docs/standard_grid_roi_stage3.md`](docs/standard_grid_roi_stage3.md)、[`docs/empty_board_background_stage4.md`](docs/empty_board_background_stage4.md)、[`docs/classic_cell_recognition_stage5.md`](docs/classic_cell_recognition_stage5.md)、[`docs/temporal_board_fusion_stage6.md`](docs/temporal_board_fusion_stage6.md)、[`docs/board_occlusion_stage7.md`](docs/board_occlusion_stage7.md)、[`docs/legal_move_validation_stage8.md`](docs/legal_move_validation_stage8.md)、[`docs/algorithm_contract_stage9.md`](docs/algorithm_contract_stage9.md) 与 [`docs/host_state_machine_stage10.md`](docs/host_state_machine_stage10.md)。
+模拟下位机与未来真实接口共用 `ArmCommand / ArmResponse / ArmTransport` 高层边界，支持 `PICK_PLACE,row,col` 的 `ACCEPTED → RUNNING → SUCCEEDED` 生命周期、确定性延迟/故障、STOP 和 STATUS；上位机不会发送六关节 PWM。
+
+![Mock lower-controller high-level lifecycle](docs/assets/mock_arm_stage11.jpg)
+
+实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)、[`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md)、[`docs/standard_grid_roi_stage3.md`](docs/standard_grid_roi_stage3.md)、[`docs/empty_board_background_stage4.md`](docs/empty_board_background_stage4.md)、[`docs/classic_cell_recognition_stage5.md`](docs/classic_cell_recognition_stage5.md)、[`docs/temporal_board_fusion_stage6.md`](docs/temporal_board_fusion_stage6.md)、[`docs/board_occlusion_stage7.md`](docs/board_occlusion_stage7.md)、[`docs/legal_move_validation_stage8.md`](docs/legal_move_validation_stage8.md)、[`docs/algorithm_contract_stage9.md`](docs/algorithm_contract_stage9.md)、[`docs/host_state_machine_stage10.md`](docs/host_state_machine_stage10.md) 与 [`docs/mock_arm_interface_stage11.md`](docs/mock_arm_interface_stage11.md)。
 
 ## Overview
 

@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 import time
 import uuid
+from typing import Protocol
 
 from .board import Coord, validate_coord
 
@@ -45,6 +46,11 @@ class MoveResult:
 
 class ArmCommandType(str, Enum):
     PLACE_STONE = "PLACE_STONE"
+    PICK_PLACE = "PICK_PLACE"
+    HOME = "HOME"
+    OBSERVE = "OBSERVE"
+    STOP = "STOP"
+    STATUS = "STATUS"
 
 
 @dataclass(frozen=True)
@@ -52,15 +58,34 @@ class ArmCommand:
     """High-level command; servo/PWM details must stay below this boundary."""
 
     command_type: ArmCommandType
-    target: Coord
+    target: Coord | None = None
     command_id: str = field(default_factory=lambda: uuid.uuid4().hex)
     created_at: float = field(default_factory=time.time)
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "command_type", ArmCommandType(self.command_type))
-        validate_coord(self.target)
+        needs_target = self.command_type in {
+            ArmCommandType.PLACE_STONE,
+            ArmCommandType.PICK_PLACE,
+        }
+        if needs_target and self.target is None:
+            raise ValueError(f"{self.command_type.value} requires a board target")
+        if self.target is not None:
+            validate_coord(self.target)
         if not self.command_id:
             raise ValueError("arm command_id must not be empty")
+
+    @property
+    def sequence(self) -> str:
+        return self.command_id
+
+    @property
+    def row(self) -> int | None:
+        return None if self.target is None else self.target[0]
+
+    @property
+    def col(self) -> int | None:
+        return None if self.target is None else self.target[1]
 
 
 class ArmResponseStatus(str, Enum):
@@ -76,6 +101,7 @@ class ArmResponse:
     command_id: str
     status: ArmResponseStatus
     message: str = ""
+    error_code: str | None = None
     received_at: float = field(default_factory=time.time)
 
     def __post_init__(self) -> None:
@@ -94,3 +120,17 @@ class ArmResponse:
     @property
     def ok(self) -> bool:
         return self.status == ArmResponseStatus.SUCCEEDED
+
+    @property
+    def sequence(self) -> str:
+        return self.command_id
+
+
+class ArmTransport(Protocol):
+    """Shared high-level boundary for mock and future real transports."""
+
+    def send(self, command: ArmCommand) -> ArmResponse:
+        ...
+
+    def poll(self, command_id: str) -> ArmResponse:
+        ...
