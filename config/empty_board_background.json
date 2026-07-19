@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "model_path": "calibration/empty_board_model.npz",
+  "minimum_capture_frames": 7,
+  "movement_warning_threshold_px": 25.0,
+  "aggregation": "median",
+  "missing_model_warning": "EMPTY_BACKGROUND_MISSING"
+}
