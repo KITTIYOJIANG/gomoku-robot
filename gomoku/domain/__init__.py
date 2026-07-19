@@ -1,0 +1,44 @@
+"""Stable domain contracts for the Gomoku robot upper host."""
+
+from .adapters import snapshot_from_legacy_board, snapshot_to_legacy_board
+from .board import (
+    BOARD_SIZE,
+    BoardDelta,
+    BoardSnapshot,
+    CellChange,
+    CellObservation,
+    CellState,
+    Coord,
+    rows_from_flat,
+    validate_coord,
+)
+from .interfaces import (
+    ArmCommand,
+    ArmCommandType,
+    ArmResponse,
+    ArmResponseStatus,
+    MoveResult,
+)
+from .vision import LocalizationState, VisionBoardResult, VisionReadiness
+
+__all__ = [
+    "BOARD_SIZE",
+    "ArmCommand",
+    "ArmCommandType",
+    "ArmResponse",
+    "ArmResponseStatus",
+    "BoardDelta",
+    "BoardSnapshot",
+    "CellChange",
+    "CellObservation",
+    "CellState",
+    "Coord",
+    "LocalizationState",
+    "MoveResult",
+    "VisionBoardResult",
+    "VisionReadiness",
+    "rows_from_flat",
+    "snapshot_from_legacy_board",
+    "snapshot_to_legacy_board",
+    "validate_coord",
+]
