@@ -183,17 +183,37 @@ class EmptyBoardModelService:
         return self.model is not None
 
 
-def extract_roi_feature_matrix(image: np.ndarray, grid: StandardGridModel) -> np.ndarray:
+def extract_roi_feature_matrix(
+    image: np.ndarray,
+    grid: StandardGridModel,
+    *,
+    gray_image: np.ndarray | None = None,
+    hsv_image: np.ndarray | None = None,
+) -> np.ndarray:
     if image.shape[:2] != (grid.height, grid.width):
         raise ValueError("ROI_FEATURE_IMAGE_SIZE_MISMATCH")
+    gray_full = (
+        gray_image
+        if gray_image is not None
+        else (cv2.cvtColor(image, cv2.COLOR_BGR2GRAY) if image.ndim == 3 else image)
+    )
+    hsv_full = (
+        hsv_image
+        if hsv_image is not None
+        else (cv2.cvtColor(image, cv2.COLOR_BGR2HSV) if image.ndim == 3 else None)
+    )
+    if gray_full.shape[:2] != image.shape[:2]:
+        raise ValueError("ROI_FEATURE_GRAY_SIZE_MISMATCH")
+    if hsv_full is not None and hsv_full.shape[:2] != image.shape[:2]:
+        raise ValueError("ROI_FEATURE_HSV_SIZE_MISMATCH")
     result = np.zeros((15, 15, len(FEATURE_NAMES)), dtype=np.float64)
     for roi in grid.rois:
-        patch, mask = roi.extract(image)
-        gray = cv2.cvtColor(patch, cv2.COLOR_BGR2GRAY) if patch.ndim == 3 else patch
-        pixels = gray[mask > 0].astype(np.float64)
-        if patch.ndim == 3:
-            hsv = cv2.cvtColor(patch, cv2.COLOR_BGR2HSV)
-            saturation = hsv[:, :, 1][mask > 0].astype(np.float64)
+        gray_patch = gray_full[roi.y0 : roi.y1, roi.x0 : roi.x1]
+        mask = grid.roi_mask(roi.row, roi.col)
+        pixels = gray_patch[mask > 0].astype(np.float64)
+        if hsv_full is not None:
+            hsv_patch = hsv_full[roi.y0 : roi.y1, roi.x0 : roi.x1]
+            saturation = hsv_patch[:, :, 1][mask > 0].astype(np.float64)
         else:
             saturation = np.zeros_like(pixels)
         result[roi.row, roi.col] = (

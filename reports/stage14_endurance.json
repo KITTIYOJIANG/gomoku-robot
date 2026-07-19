@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "replay_frames": 30,
+  "control_iterations": 5000,
+  "performance": {
+    "schema_version": 1,
+    "stages": {
+      "camera_capture_ms": {
+        "count": 32,
+        "average_ms": 1.8875875020967214,
+        "p95_ms": 2.859600010560825,
+        "maximum_ms": 3.7680000241380185,
+        "error_count": 0
+      },
+      "board_detection_ms": {
+        "count": 30,
+        "average_ms": 0.020560000363426905,
+        "p95_ms": 0.03309500316390767,
+        "maximum_ms": 0.0999000039882958,
+        "error_count": 0
+      },
+      "warp_ms": {
+        "count": 30,
+        "average_ms": 1.3265933337000508,
+        "p95_ms": 1.7284149987972337,
+        "maximum_ms": 1.997700019273907,
+        "error_count": 0
+      },
+      "roi_classification_ms": {
+        "count": 30,
+        "average_ms": 137.11876666444974,
+        "p95_ms": 195.68387999752298,
+        "maximum_ms": 234.8026999970898,
+        "error_count": 0
+      },
+      "temporal_fusion_ms": {
+        "count": 30,
+        "average_ms": 3.3520566687608757,
+        "p95_ms": 5.405080012860706,
+        "maximum_ms": 6.026599992765114,
+        "error_count": 0
+      },
+      "board_validation_ms": {
+        "count": 30,
+        "average_ms": 0.11513000160145263,
+        "p95_ms": 0.1648849967750719,
+        "maximum_ms": 0.19379999139346182,
+        "error_count": 0
+      },
+      "ai_search_ms": {
+        "count": 3,
+        "average_ms": 12.9564999951981,
+        "p95_ms": 15.233579982304946,
+        "maximum_ms": 15.61449997825548,
+        "error_count": 0
+      },
+      "ui_render_ms": {
+        "count": 30,
+        "average_ms": 1.315853334381245,
+        "p95_ms": 1.9639600141090336,
+        "maximum_ms": 4.213400010485202,
+        "error_count": 0
+      },
+      "total_frame_ms": {
+        "count": 32,
+        "average_ms": 137.68750000053842,
+        "p95_ms": 201.499999994121,
+        "maximum_ms": 265.00000001396984,
+        "error_count": 0
+      }
+    },
+    "disconnect_count": 2,
+    "reconnect_attempt_count": 2,
+    "frame_error_count": 0,
+    "processed_frame_count": 30,
+    "duration_seconds": 4.5088473000214435
+  },
+  "memory": {
+    "current_bytes": 161679,
+    "peak_bytes": 162511,
+    "retained_growth_bytes": 161679
+  },
+  "optimization_comparison": {
+    "paired_roi_feature_extraction": {
+      "before": {
+        "average_ms": 32.95087000296917,
+        "p95_ms": 45.98450000048613
+      },
+      "after": {
+        "average_ms": 28.586980002000928,
+        "p95_ms": 32.15771998948184
+      },
+      "average_improvement_percent": 13.243626042574945,
+      "p95_improvement_percent": 30.068349141250025,
+      "numeric_output_identical": true
+    },
+    "end_to_end_observed": {
+      "before_stage13": {
+        "average_processing_ms": 121.61393999995198,
+        "p95_processing_ms": 156.02130998886418
+      },
+      "after_stage14": {
+        "average_processing_ms": 116.50309000106063,
+        "p95_processing_ms": 151.9266649978817
+      },
+      "average_change_percent": 4.202519874689836,
+      "p95_change_percent": 2.6244139286324013
+    },
+    "accuracy_unchanged": true
+  },
+  "bounded_history_length": 500,
+  "notes": [
+    "Recorded images and reference corners are used; this is not a live-camera endurance certification.",
+    "Two disconnects are deliberately injected and recovered without blocking sleep.",
+    "No classifier threshold changed during optimization."
+  ]
+}

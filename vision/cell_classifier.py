@@ -137,7 +137,29 @@ class ClassicBoardClassifier:
                 background_features = background.roi_features
                 valid_background = background
 
-        current_features = extract_roi_feature_matrix(image, grid)
+        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY) if image.ndim == 3 else image
+        hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV) if image.ndim == 3 else None
+        lab_l = (
+            cv2.cvtColor(image, cv2.COLOR_BGR2LAB)[:, :, 0]
+            if image.ndim == 3
+            else gray
+        )
+        sobel_x = cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3)
+        sobel_y = cv2.Sobel(gray, cv2.CV_32F, 0, 1, ksize=3)
+        edge_magnitude = cv2.magnitude(sobel_x, sobel_y)
+        background_gray = None
+        if valid_background is not None:
+            background_gray = (
+                cv2.cvtColor(valid_background.reference_image, cv2.COLOR_BGR2GRAY)
+                if valid_background.reference_image.ndim == 3
+                else valid_background.reference_image
+            )
+        current_features = extract_roi_feature_matrix(
+            image,
+            grid,
+            gray_image=gray,
+            hsv_image=hsv,
+        )
         illumination_offset = 0.0
         residual_p90 = 0.0
         if background_features is not None:
@@ -148,7 +170,6 @@ class ClassicBoardClassifier:
         if lighting_unstable:
             warnings.append("FRAME_LIGHTING_UNSTABLE")
 
-        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY) if image.ndim == 3 else image
         circle_candidates = self._circle_candidates(gray, grid)
         observations: list[CellObservation] = []
         diagnostics: dict[tuple[int, int], tuple[str, ...]] = {}
@@ -156,13 +177,15 @@ class ClassicBoardClassifier:
 
         for roi in grid.rois:
             features = self._features(
-                image,
+                gray,
+                lab_l,
+                edge_magnitude,
+                background_gray,
                 grid,
                 roi.row,
                 roi.col,
                 current_features,
                 background_features,
-                valid_background,
                 illumination_offset,
             )
             candidate = circle_candidates.get(roi.coord)
@@ -255,18 +278,20 @@ class ClassicBoardClassifier:
 
     def _features(
         self,
-        image: np.ndarray,
+        gray_image: np.ndarray,
+        lab_l_image: np.ndarray,
+        edge_magnitude: np.ndarray,
+        background_gray: np.ndarray | None,
         grid: StandardGridModel,
         row: int,
         col: int,
         matrix: np.ndarray,
         background_features: np.ndarray | None,
-        background: EmptyBoardModel | None,
         illumination_offset: float,
     ) -> dict[str, float]:
         roi = grid.roi(row, col)
-        patch, mask = roi.extract(image)
-        gray_patch = cv2.cvtColor(patch, cv2.COLOR_BGR2GRAY) if patch.ndim == 3 else patch
+        gray_patch = gray_image[roi.y0 : roi.y1, roi.x0 : roi.x1]
+        mask = grid.roi_mask(row, col)
         pixels = gray_patch[mask > 0].astype(np.float64)
         local_center = (
             int(round(roi.center_x)) - roi.x0,
@@ -280,9 +305,8 @@ class ClassicBoardClassifier:
             if background_features is not None
             else float(np.median(pixels))
         )
-        sobel_x = cv2.Sobel(gray_patch, cv2.CV_32F, 1, 0, ksize=3)
-        sobel_y = cv2.Sobel(gray_patch, cv2.CV_32F, 0, 1, ksize=3)
-        edge = cv2.magnitude(sobel_x, sobel_y)[mask > 0]
+        edge_patch = edge_magnitude[roi.y0 : roi.y1, roi.x0 : roi.x1]
+        edge = edge_patch[mask > 0]
         raw_delta = float(matrix[row, col, 0] - baseline)
         delta_median = (
             0.0
@@ -290,15 +314,13 @@ class ClassicBoardClassifier:
             else float(matrix[row, col, 2] - background_features[row, col, 2])
         )
         reference_patch = None
-        if background is not None:
-            reference_patch = background.reference_image[roi.y0 : roi.y1, roi.x0 : roi.x1]
+        if background_gray is not None:
+            reference_patch = background_gray[roi.y0 : roi.y1, roi.x0 : roi.x1]
         circularity, difference_ratio, component_ratio = _difference_shape(
             gray_patch, mask, reference_patch
         )
-        if patch.ndim == 3:
-            lab_l = cv2.cvtColor(patch, cv2.COLOR_BGR2LAB)[:, :, 0][mask > 0]
-        else:
-            lab_l = pixels
+        lab_l_patch = lab_l_image[roi.y0 : roi.y1, roi.x0 : roi.x1]
+        lab_l = lab_l_patch[mask > 0]
         return {
             "gray_mean": float(matrix[row, col, 0]),
             "gray_std": float(matrix[row, col, 1]),
