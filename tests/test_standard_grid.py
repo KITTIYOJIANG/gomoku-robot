@@ -72,6 +72,15 @@ def test_corner_roi_is_clipped_and_extracts_circular_mask() -> None:
     assert stats["gray_mean"] == pytest.approx(127.0)
 
 
+def test_repeated_frame_processing_reuses_read_only_roi_masks() -> None:
+    model = StandardGridModel(600, 600, _config())
+    first = model.roi_mask(7, 7)
+    second = model.roi_mask(7, 7)
+    assert first is second
+    assert not first.flags.writeable
+    assert np.array_equal(first, model.roi(7, 7).extract(np.zeros((600, 600), dtype=np.uint8))[1])
+
+
 def test_roi_diameter_must_be_smaller_than_grid_spacing() -> None:
     with pytest.raises(ValueError, match="diameter"):
         StandardGridModel(300, 300, _config(roi_radius=15))

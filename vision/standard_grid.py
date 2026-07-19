@@ -125,6 +125,7 @@ class StandardGridModel:
             for row in range(config.board_size)
             for col in range(config.board_size)
         )
+        self._roi_masks = tuple(self._build_roi_mask(roi) for roi in self.rois)
 
     @classmethod
     def for_image(
@@ -145,6 +146,11 @@ class StandardGridModel:
     def roi(self, row: int, col: int) -> CircularRoi:
         _validate_coord((row, col), self.config.board_size)
         return self.rois[row * self.config.board_size + col]
+
+    def roi_mask(self, row: int, col: int) -> np.ndarray:
+        """Return a cached read-only circular mask for repeated frame processing."""
+        _validate_coord((row, col), self.config.board_size)
+        return self._roi_masks[row * self.config.board_size + col]
 
     def nearest_coord(
         self,
@@ -238,6 +244,17 @@ class StandardGridModel:
             x1=min(self.width, int(np.ceil(x + radius)) + 1),
             y1=min(self.height, int(np.ceil(y + radius)) + 1),
         )
+
+    @staticmethod
+    def _build_roi_mask(roi: CircularRoi) -> np.ndarray:
+        mask = np.zeros((roi.y1 - roi.y0, roi.x1 - roi.x0), dtype=np.uint8)
+        local_center = (
+            int(round(roi.center_x)) - roi.x0,
+            int(round(roi.center_y)) - roi.y0,
+        )
+        cv2.circle(mask, local_center, roi.radius, 255, -1)
+        mask.setflags(write=False)
+        return mask
 
 
 def draw_grid_rois(
