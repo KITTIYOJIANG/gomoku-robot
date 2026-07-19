@@ -46,7 +46,11 @@ Gomoku Robot 是一个面向真实棋盘人机对弈场景的智能五子棋机�
 
 ![Validated and timed Gomoku algorithm decisions](docs/assets/algorithm_stage9.jpg)
 
-实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)、[`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md)、[`docs/standard_grid_roi_stage3.md`](docs/standard_grid_roi_stage3.md)、[`docs/empty_board_background_stage4.md`](docs/empty_board_background_stage4.md)、[`docs/classic_cell_recognition_stage5.md`](docs/classic_cell_recognition_stage5.md)、[`docs/temporal_board_fusion_stage6.md`](docs/temporal_board_fusion_stage6.md)、[`docs/board_occlusion_stage7.md`](docs/board_occlusion_stage7.md)、[`docs/legal_move_validation_stage8.md`](docs/legal_move_validation_stage8.md) 与 [`docs/algorithm_contract_stage9.md`](docs/algorithm_contract_stage9.md)。
+上位机已使用显式状态机编排标定、观察、人类落子验证、AI 计算、机械臂 ACK/BUSY 和 AI 落子视觉复核。乱序事件会被拒绝；进入/离开 `ARM_BUSY` 时统一冻结或恢复定位、时序和遮挡模块。
+
+![Explicit upper-host orchestration state machine](docs/assets/host_state_machine_stage10.jpg)
+
+实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)、[`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md)、[`docs/standard_grid_roi_stage3.md`](docs/standard_grid_roi_stage3.md)、[`docs/empty_board_background_stage4.md`](docs/empty_board_background_stage4.md)、[`docs/classic_cell_recognition_stage5.md`](docs/classic_cell_recognition_stage5.md)、[`docs/temporal_board_fusion_stage6.md`](docs/temporal_board_fusion_stage6.md)、[`docs/board_occlusion_stage7.md`](docs/board_occlusion_stage7.md)、[`docs/legal_move_validation_stage8.md`](docs/legal_move_validation_stage8.md)、[`docs/algorithm_contract_stage9.md`](docs/algorithm_contract_stage9.md) 与 [`docs/host_state_machine_stage10.md`](docs/host_state_machine_stage10.md)。
 
 ## Overview
 
