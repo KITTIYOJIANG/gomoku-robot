@@ -58,7 +58,11 @@ Gomoku Robot 是一个面向真实棋盘人机对弈场景的智能五子棋机�
 
 ![AI placement visual verification after arm DONE](docs/assets/ai_move_verification_stage12.jpg)
 
-实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)、[`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md)、[`docs/standard_grid_roi_stage3.md`](docs/standard_grid_roi_stage3.md)、[`docs/empty_board_background_stage4.md`](docs/empty_board_background_stage4.md)、[`docs/classic_cell_recognition_stage5.md`](docs/classic_cell_recognition_stage5.md)、[`docs/temporal_board_fusion_stage6.md`](docs/temporal_board_fusion_stage6.md)、[`docs/board_occlusion_stage7.md`](docs/board_occlusion_stage7.md)、[`docs/legal_move_validation_stage8.md`](docs/legal_move_validation_stage8.md)、[`docs/algorithm_contract_stage9.md`](docs/algorithm_contract_stage9.md)、[`docs/host_state_machine_stage10.md`](docs/host_state_machine_stage10.md)、[`docs/mock_arm_interface_stage11.md`](docs/mock_arm_interface_stage11.md) 与 [`docs/ai_move_verification_stage12.md`](docs/ai_move_verification_stage12.md)。
+10 张标注回放的标准正视四状态链路已量化：黑棋召回 86.36%、白棋召回 73.33%、空位准确率 88.34%、整盘完全正确率 30.00%，假黑/假白为 0/0。低光帧整盘 `UNKNOWN` 按错误计数，未用“安全拒绝”掩盖准确率缺口；遮挡误更新和 AI 非法输出均为 0。
+
+![Quantitative recorded replay baseline](docs/assets/replay_metrics_stage13.jpg)
+
+实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)、[`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md)、[`docs/standard_grid_roi_stage3.md`](docs/standard_grid_roi_stage3.md)、[`docs/empty_board_background_stage4.md`](docs/empty_board_background_stage4.md)、[`docs/classic_cell_recognition_stage5.md`](docs/classic_cell_recognition_stage5.md)、[`docs/temporal_board_fusion_stage6.md`](docs/temporal_board_fusion_stage6.md)、[`docs/board_occlusion_stage7.md`](docs/board_occlusion_stage7.md)、[`docs/legal_move_validation_stage8.md`](docs/legal_move_validation_stage8.md)、[`docs/algorithm_contract_stage9.md`](docs/algorithm_contract_stage9.md)、[`docs/host_state_machine_stage10.md`](docs/host_state_machine_stage10.md)、[`docs/mock_arm_interface_stage11.md`](docs/mock_arm_interface_stage11.md)、[`docs/ai_move_verification_stage12.md`](docs/ai_move_verification_stage12.md) 与 [`docs/replay_evaluation_stage13.md`](docs/replay_evaluation_stage13.md)。
 
 ## Overview
 

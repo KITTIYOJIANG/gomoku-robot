@@ -1,0 +1,25 @@
+{
+  "frame_count": 10,
+  "board_detection_success_rate": 1.0,
+  "black_roi_accuracy": 0.8636363636363636,
+  "white_roi_accuracy": 0.7333333333333333,
+  "empty_roi_accuracy": 0.8834161771351107,
+  "whole_board_accuracy": 0.3,
+  "black_false_positive_count": 0,
+  "white_false_positive_count": 0,
+  "new_move_detection_success_rate": 1.0,
+  "average_stabilization_ms": 66.66666666666667,
+  "occlusion_wrong_update_count": 0,
+  "ai_illegal_move_count": 0,
+  "invalid_board_ai_decision_count": 0,
+  "average_processing_ms": 121.61393999995198,
+  "p95_processing_ms": 156.02130998886418,
+  "crash_count": 0,
+  "continuous_run_seconds": 1.644028899987461,
+  "notes": [
+    "Board detection rate in this recorded set means successful load and rectification with recorded reference corners; it is not an AprilTag detection-rate claim.",
+    "The low-light frame is intentionally degraded to UNKNOWN, so UNKNOWN counts as incorrect in ROI and whole-board accuracy.",
+    "Move, temporal, occlusion, and AI safety counters use deterministic replay scenarios alongside the 10 labeled images."
+  ],
+  "schema_version": 1
+}
