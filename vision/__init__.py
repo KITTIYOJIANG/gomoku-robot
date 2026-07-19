@@ -13,6 +13,12 @@ from .cell_classifier import (
     ClassicClassifierConfig,
     draw_classification_overlay,
 )
+from .temporal_board_fusion import (
+    TemporalBoardFusion,
+    TemporalCellStatus,
+    TemporalFusionConfig,
+    TemporalFusionResult,
+)
 
 __all__ = [
     "CircularRoi",
@@ -23,6 +29,10 @@ __all__ = [
     "ClassicBoardClassifier",
     "ClassicClassifierConfig",
     "draw_classification_overlay",
+    "TemporalBoardFusion",
+    "TemporalCellStatus",
+    "TemporalFusionConfig",
+    "TemporalFusionResult",
     "StandardGridConfig",
     "StandardGridModel",
     "draw_grid_rois",

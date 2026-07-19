@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "window_size": 7,
+  "minimum_consistent_frames": 3,
+  "removal_consistent_frames": 5,
+  "minimum_vote_ratio": 0.65,
+  "minimum_average_confidence": 0.60,
+  "notes": [
+    "UNKNOWN samples are retained for diagnostics but excluded from voting.",
+    "Stone-to-empty transitions require more evidence than ordinary changes.",
+    "Formal state is frozen while board_valid is false, occluded is true, or arm_busy is true."
+  ]
+}
