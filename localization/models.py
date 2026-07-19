@@ -100,3 +100,39 @@ class LocalizationResult:
             "error_code": self.error_code,
             "warnings": list(self.warnings),
         }
+
+
+@dataclass
+class LocalizationUpdate:
+    """Current detections plus the separately committed formal localization."""
+
+    raw_result: LocalizationResult
+    tag_status: LocalizationStatus
+    formal_result: LocalizationResult | None
+    stable_frame_count: int
+    required_stable_frames: int
+    committed: bool
+    used_last_valid_localization: bool
+    arm_busy: bool
+    recognition_allowed: bool
+    transition_reason: str | None = None
+    last_success_timestamp: float | None = None
+
+    @property
+    def board_localized(self) -> bool:
+        return self.formal_result is not None and self.formal_result.valid
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "tag_status": self.tag_status.value,
+            "board_localized": self.board_localized,
+            "stable_frame_count": self.stable_frame_count,
+            "required_stable_frames": self.required_stable_frames,
+            "committed": self.committed,
+            "used_last_valid_localization": self.used_last_valid_localization,
+            "arm_busy": self.arm_busy,
+            "recognition_allowed": self.recognition_allowed,
+            "transition_reason": self.transition_reason,
+            "last_success_timestamp": self.last_success_timestamp,
+            "raw_result": self.raw_result.to_dict(),
+        }

@@ -3,7 +3,7 @@ from __future__ import annotations
 import cv2
 import numpy as np
 
-from .models import LocalizationResult
+from .models import LocalizationResult, LocalizationUpdate
 
 
 def draw_localization(image: np.ndarray, result: LocalizationResult) -> np.ndarray:
@@ -66,6 +66,34 @@ def draw_localization(image: np.ndarray, result: LocalizationResult) -> np.ndarr
         _outlined_text(output, f"ERROR: {result.error_code}", (20, 68), (0, 0, 255))
     if result.warnings:
         _outlined_text(output, "WARN: " + ", ".join(result.warnings), (20, 102), (0, 180, 255))
+    return output
+
+
+def draw_localization_update(image: np.ndarray, update: LocalizationUpdate) -> np.ndarray:
+    """Draw raw detections and the temporal/formal localization state."""
+
+    output = draw_localization(image, update.raw_result)
+    lines = [
+        f"TAG={update.tag_status.value} stable={update.stable_frame_count}/{update.required_stable_frames}",
+        (
+            f"formal={'YES' if update.board_localized else 'NO'} "
+            f"last_valid={'YES' if update.used_last_valid_localization else 'NO'}"
+        ),
+        (
+            f"arm_busy={'YES' if update.arm_busy else 'NO'} "
+            f"recognition={'ENABLED' if update.recognition_allowed else 'FROZEN'}"
+        ),
+        f"transition={update.transition_reason or '-'}",
+        (
+            "last_success=-"
+            if update.last_success_timestamp is None
+            else f"last_success={update.last_success_timestamp:.3f}"
+        ),
+    ]
+    y = 136
+    for line in lines:
+        _outlined_text(output, line, (20, y), (255, 255, 0))
+        y += 34
     return output
 
 
