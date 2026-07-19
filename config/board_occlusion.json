@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "roi_change_delta": 28.0,
+  "changed_roi_ratio_threshold": 0.30,
+  "background_pixel_delta": 35.0,
+  "background_difference_ratio_threshold": 0.30,
+  "motion_pixel_delta": 25.0,
+  "motion_ratio_threshold": 0.15,
+  "edge_motion_ratio_threshold": 0.20,
+  "edge_fraction": 0.12,
+  "disappeared_stone_ratio_threshold": 0.35,
+  "minimum_stones_for_disappearance_check": 2,
+  "blur_ratio_threshold": 0.35,
+  "minimum_reference_blur_score": 40.0,
+  "minimum_trigger_count": 2,
+  "recovery_clear_frames": 3
+}

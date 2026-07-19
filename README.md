@@ -34,7 +34,11 @@ Gomoku Robot 是一个面向真实棋盘人机对弈场景的智能五子棋机�
 
 ![Per-cell temporal fusion and arm-busy recovery](docs/assets/vision/temporal_fusion_stage6.jpg)
 
-实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)、[`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md)、[`docs/standard_grid_roi_stage3.md`](docs/standard_grid_roi_stage3.md)、[`docs/empty_board_background_stage4.md`](docs/empty_board_background_stage4.md)、[`docs/classic_cell_recognition_stage5.md`](docs/classic_cell_recognition_stage5.md) 与 [`docs/temporal_board_fusion_stage6.md`](docs/temporal_board_fusion_stage6.md)。
+棋盘整体遮挡检测会综合 ROI/背景变化、相邻帧运动、边缘运动、已有棋子消失、清晰度、AprilTag 定位和 `arm_busy`。进入 `OCCLUDED` 后正式棋盘冻结；遮挡移开后连续 3 个清晰帧才恢复。
+
+![Whole-board occlusion detection and recovery](docs/assets/vision/occlusion_stage7.jpg)
+
+实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)、[`docs/apriltag_temporal_localization_stage2.md`](docs/apriltag_temporal_localization_stage2.md)、[`docs/standard_grid_roi_stage3.md`](docs/standard_grid_roi_stage3.md)、[`docs/empty_board_background_stage4.md`](docs/empty_board_background_stage4.md)、[`docs/classic_cell_recognition_stage5.md`](docs/classic_cell_recognition_stage5.md)、[`docs/temporal_board_fusion_stage6.md`](docs/temporal_board_fusion_stage6.md) 与 [`docs/board_occlusion_stage7.md`](docs/board_occlusion_stage7.md)。
 
 ## Overview
 
