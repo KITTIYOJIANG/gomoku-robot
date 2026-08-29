@@ -3,3 +3,4 @@ numpy>=1.19.0
 PyQt5>=5.15.0
 pyserial>=3.5
 pytest>=8.0
+pupil-apriltags==1.0.4.post11

@@ -4,6 +4,18 @@ Gomoku Robot 是一个面向真实棋盘人机对弈场景的智能五子棋机�
 
 > 当前仓库负责上位机、视觉识别、棋局建模、AI 决策与棋谱工具。机械臂底层控制已拆分到独立仓库：[gomoku-arm-controller](https://github.com/KITTIYOJIANG/gomoku-arm-controller)，本地路径为 `D:\Projects\gomoku_arm_controller`。
 
+## AprilTag 自动棋盘定位
+
+当前已完成独立的 AprilTag 棋盘定位基线：USB 2.0 Camera 在 `1920×1080` 下识别固定于棋盘四角的 `tag16h5` 标签（`15=左上、16=右上、17=右下、18=左下`），完成几何校验、双向 Homography 和固定 `600×600` 正视棋盘生成。
+
+| Tag ID、四角与棋盘外框 | 标准正视棋盘 |
+|---|---|
+| ![AprilTag board localization](docs/assets/apriltag_localization/annotated_tags.jpg) | ![Rectified Gomoku board](docs/assets/apriltag_localization/warped_board.jpg) |
+
+真实相机帧验证结果：4/4 标签有效、全部 `hamming=0`、重投影误差 `0.63 px`、定位置信度 `0.84`；完整测试为 `26 passed`，原有黑白棋静态 benchmark 保持零误检。当前仍明确标记 `CAMERA_INTRINSICS_MISSING` 和 `PHYSICAL_LAYOUT_UNCALIBRATED`，尚未宣称毫米级位姿能力。
+
+实现、运行命令和阶段边界见 [`docs/apriltag_localization_stage1.md`](docs/apriltag_localization_stage1.md)。
+
 ## Overview
 
 长期目标链路：
