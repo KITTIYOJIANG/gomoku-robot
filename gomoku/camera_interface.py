@@ -152,7 +152,9 @@ class CameraThread(threading.Thread):
         gray = cv2.cvtColor(warped_img, cv2.COLOR_BGR2GRAY)
         gray_blurred = cv2.GaussianBlur(gray, (5, 5), 0)
 
-        bg_size = int(config.CELL_SIZE * 0.9)
+        bg_size = int(config.CELL_SIZE * 0.7)  # 背景采样范围（半径），取 0.7 倍格距兼顾边缘与中心
+        board_pad = self.padding
+        board_end = self.padding + config.BOARD_PIXELS - 1
 
         for r in range(size):
             for c in range(size):
@@ -172,24 +174,40 @@ class CameraThread(threading.Thread):
                 y_min = max(0, center_y - roi_size)
                 y_max = min(self.img_size - 1, center_y + roi_size)
                 roi = gray_blurred[y_min:y_max, x_min:x_max]
-                mean_gray = np.mean(roi)
 
-                # 2. 切出 background ROI (提取局部真实光照基准)
-                bx_min = max(0, center_x - bg_size)
-                bx_max = min(self.img_size - 1, center_x + bg_size)
-                by_min = max(0, center_y - bg_size)
-                by_max = min(self.img_size - 1, center_y + bg_size)
+                # 2. 切出 background ROI (提取局部光照基准)，裁剪到棋盘区域内，防止边缘格点采到棋盘外
+                bx_min = max(board_pad, center_x - bg_size)
+                bx_max = min(board_end, center_x + bg_size)
+                by_min = max(board_pad, center_y - bg_size)
+                by_max = min(board_end, center_y + bg_size)
                 bg_roi = gray_blurred[by_min:by_max, bx_min:bx_max]
-                bg_mean = np.mean(bg_roi)
 
-                # 3. 智能差分 logic
+                # 3. 环形采样：排除中心棋子区域，避免棋子自身亮度污染背景基准
+                exclude_r = int(roi_size * 1.2)
+                cy_local = center_y - by_min
+                cx_local = center_x - bx_min
+                yy, xx = np.ogrid[:bg_roi.shape[0], :bg_roi.shape[1]]
+                bg_ring_mask = (yy - cy_local) ** 2 + (xx - cx_local) ** 2 > exclude_r ** 2
+                # 用中位数作为背景基准：环形区域可能采到相邻格子的深色格线，
+                # 中位数能代表"木色主亮度"，不被格线/反光拉偏。
+                if bg_ring_mask.any():
+                    bg_ref = np.median(bg_roi[bg_ring_mask])
+                else:
+                    bg_ref = np.mean(bg_roi)
+
+                # 4. 智能差分 logic
+                #    黑棋：均值法（星位点/格线不会把均值拉低 blk_diff，不会误判）
                 stone_type = 0
-                if mean_gray < (bg_mean - blk_diff):
+                mean_gray = np.mean(roi)
+                if mean_gray < (bg_ref - blk_diff):
                     stone_type = 1
                     cv2.circle(debug_img, (center_x, center_y), roi_size, (0, 0, 0), 2)
-                elif mean_gray > (bg_mean + wht_diff):
-                    stone_type = 2
-                    cv2.circle(debug_img, (center_x, center_y), roi_size, (255, 255, 255), 2)
+                else:
+                    # 白棋：占比法（棋子摆歪时只需部分落入采样框即可识别）
+                    bright_ratio = float(np.mean(roi > (bg_ref + wht_diff)))
+                    if bright_ratio > 0.25:
+                        stone_type = 2
+                        cv2.circle(debug_img, (center_x, center_y), roi_size, (255, 255, 255), 2)
 
                 board_matrix[r][c] = stone_type
 

@@ -1,6 +1,13 @@
 import sys
 import cv2
 
+# 兼容被重定向(管道/日志)的 stdout/stderr：避免 GBK 控制台对 emoji 抛 UnicodeEncodeError
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 # 1. 在 PyQt 启动前，提前抢占和预热摄像头！
 from gomoku import config
 print(f"🔌 正在预热视觉引擎 (CAMERA_ID: {config.CAMERA_ID})...")

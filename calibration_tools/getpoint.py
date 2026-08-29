@@ -15,7 +15,7 @@ def mouse_callback(event, x, y, flags, param):
     if event == cv2.EVENT_LBUTTONDOWN:
         if len(clicked_points) < 4:
             clicked_points.append([x, y])
-            print(f"📍 记录点 {len(clicked_points)}: 坐标 (X={x}, Y={y})")
+            print(f"记录点 {len(clicked_points)}: 坐标 (X={x}, Y={y})")
 
             # 在点击的位置画一个红色的实心圆，半径为5
             cv2.circle(img_display, (x, y), 5, (0, 0, 255), -1)
@@ -28,7 +28,7 @@ def mouse_callback(event, x, y, flags, param):
                 pts = np.array(clicked_points, np.int32)
                 pts = pts.reshape((-1, 1, 2))
                 cv2.polylines(img_display, [pts], isClosed=True, color=(0, 255, 0), thickness=2)
-                print("\n✅ 4个顶点已全部获取！请在图像窗口按【任意键】退出...")
+                print("\n4个顶点已全部获取！请在图像窗口按【任意键】退出...")
 
             # 刷新图像显示
             cv2.imshow("Click 4 Corners", img_display)
@@ -44,7 +44,7 @@ def get_board_corners(image_path):
     # 读取图片
     original_img = cv2.imread(image_path)
     if original_img is None:
-        print(f"❌ 找不到图片 {image_path}，请检查路径！")
+        print(f"[错误] 找不到图片 {image_path}，请检查路径！")
         return None
 
     img_display = original_img.copy()
@@ -57,7 +57,7 @@ def get_board_corners(image_path):
     cv2.setMouseCallback("Click 4 Corners", mouse_callback)
 
     print("=========================================")
-    print("🖱️ 请在弹出的窗口中，依次点击棋盘的4个角点！")
+    print("[提示] 请在弹出的窗口中，依次点击棋盘的4个角点！")
     print("顺序无所谓（程序会自动排序），点错请按 'q' 键退出重来。")
     print("=========================================")
 
@@ -72,7 +72,7 @@ def get_board_corners(image_path):
         # 直接转化为 float32 的 numpy 数组，完美对接你的透视变换函数！
         return np.array(clicked_points, dtype="float32")
     else:
-        print("⚠️ 未完成4个点的拾取。")
+        print("[提示] 未完成4个点的拾取。")
         return None
 
 
@@ -86,8 +86,17 @@ if __name__ == "__main__":
     corners = get_board_corners(image_file)
 
     if corners is not None:
-        print("\n🎉 成功获取坐标矩阵！你可以直接把下面这行代码复制到你的主程序中：\n")
-        print("my_real_corners = np.array([")
-        for pt in corners:
-            print(f"    [{int(pt[0])}, {int(pt[1])}],")
-        print("], dtype=\"float32\")")
+        print("\n[完成] 成功获取坐标矩阵！")
+        # 坐标写入文件，避免终端输出被吞导致丢失
+        import sys
+        from pathlib import Path
+        project_root = Path(__file__).resolve().parents[1]
+        out_file = project_root / "corners_output.txt"
+        with open(out_file, "w", encoding="utf-8") as f:
+            f.write("MY_REAL_CORNERS = np.array([\n")
+            for pt in corners:
+                f.write(f"    [{int(pt[0])}, {int(pt[1])}],\n")
+            f.write('], dtype="float32")\n')
+        print(f"坐标已写入 {out_file}")
+    else:
+        print("[提示] 未获取到坐标。")
